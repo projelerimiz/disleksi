@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisAR | Disleksi Tanılı Öğrenciler İçin Harf Rehberi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Yeşil Tonlu Proje Renk Paleti */
+            --primary-color: #76977e; /* Adaçayı / Doğal Yeşil */
+            --secondary-color: #2d5a27; /* Canlı Orman Yeşili */
+            --dark-bg: #1e293b; 
+            --text-light: #f8fafc;
+            --text-dark: #334155;
+            --tag-bg: #f0fdf4; 
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #f1f5f9;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-bg), var(--primary-color));
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        nav {
+            background: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--secondary-color); }
+
+        .section {
+            background: white;
+            padding: 35px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        h1 { font-size: 2.6rem; margin-bottom: 15px; line-height: 1.3; font-weight: 700; }
+        h2 { color: var(--primary-color); text-align: center; margin-bottom: 30px; font-size: 1.8rem; border-bottom: 2px solid var(--tag-bg); padding-bottom: 10px; }
+        h3 { color: var(--secondary-color); margin-top: 25px; font-size: 1.3rem; }
+
+        /* Tekil Arayüz Görsel Alanı */
+        .interface-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .interface-img-box {
+            max-width: 450px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            border: 4px solid white;
+            cursor: zoom-in;
+            transition: 0.3s;
+        }
+
+        .interface-img-box:hover { transform: scale(1.02); }
+        .interface-img-box img { width: 100%; display: block; }
+
+        .interface-desc {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* --- MOBİL UYUMLU TAKIM KARTLARI SİSTEMİ --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .team-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--primary-color);
+        }
+
+        .team-card.advisor::before {
+            background: var(--secondary-color);
+        }
+
+        .team-role {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .team-detail {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin: 3px 0;
+        }
+
+        .team-badge {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--secondary-color);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .download-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            padding: 30px;
+            background: #f0fdf4; 
+            border-radius: 20px;
+            border: 1px dashed var(--secondary-color);
+        }
+
+        .qr-box { text-align: center; max-width: 220px; }
+        .qr-box img {
+            width: 100%;
+            border: 4px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 10px;
+            background: white;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 12px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(45, 90, 39, 0.3);
+            font-size: 0.85rem;
+        }
+
+        .btn-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .coming-soon {
+            margin-top: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        /* --- CHATBOT STILLERI --- */
+        #chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+        }
+
+        #chat-button {
+            width: 65px;
+            height: 65px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(118, 151, 126, 0.4);
+            color: white;
+            font-size: 30px;
+            transition: 0.3s;
+        }
+
+        #chat-button:hover { background: var(--secondary-color); transform: scale(1.05); }
+
+        #chat-window {
+            display: none;
+            width: 360px;
+            height: 520px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            flex-direction: column;
+            overflow: hidden;
+            position: absolute;
+            bottom: 85px;
+            right: 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        @media screen and (max-width: 480px) {
+            #chat-window { width: calc(100vw - 40px); height: 70vh; }
+        }
+
+        #chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8fafc;
+        }
+
+        .message { padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; }
+        .user-msg { background: var(--primary-color); align-self: flex-end; color: white; border-bottom-right-radius: 2px; }
+        .bot-msg { background: #e2e8f0; align-start: flex-start; color: var(--dark-bg); border-bottom-left-radius: 2px; }
+
+        #chat-input-area { display: flex; padding: 15px; border-top: 1px solid #e2e8f0; background: white; }
+        #chat-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 20px; padding: 10px 15px; outline: none; font-family: 'Montserrat', sans-serif; }
+        #send-btn { background: var(--secondary-color); color: white; border: none; width: 40px; height: 40px; margin-left: 10px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>DisAR: Disleksi Tanılı Öğrenciler İçin Dokunsal ve Dijital Harf Rehberi</h1>
+    <div style="margin-top: 20px;">
+        <span class="tag">Özel Eğitim</span>
+        <span class="tag">Artırılmış Gerçeklik</span>
+        <span class="tag">3B Baskı Teknolojisi</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#ozet">Özet & Kapsam</a>
+    <a href="#arayuz">Uygulama Tasarımı</a>
+    <a href="#problem">Problemin Tanımı</a>
+    <a href="#indir">Uygulamayı İndir</a>
+    <a href="#takim">Proje Takımı</a>
+</nav>
+
+<div class="container">
+
+    <!-- Proje Özeti -->
+    <section id="ozet" class="section">
+        <h2>Proje Özeti ve Kapsamı</h2>
+        <p>Disleksi tanılı öğrencilerin okuma-yazma sürecinde yaşadığı en büyük engel, harf anatomisindeki benzerlikler (b-d, B-D, m-n) nedeniyle harfleri karıştırmaları veya ters algılamalarıdır. Geleneksel eğitim materyalleri bu sorunu çözmekte yetersiz kalmaktadır. <strong>DisAR projesi</strong>, harfleri “dokunulan ve canlanan” birer materyale dönüştürerek disleksili bireylerin harf tanıma sürecindeki engelleri kaldırmayı hedeflemektedir.</p>
+        <p>Harfleri somutlaştırmak için 3B baskı ve Artırılmış Gerçeklik (AR) teknolojileri birleştirilmiştir. Unity ve Vuforia ile geliştirilen uygulama sayesinde, öğrenci fiziksel harfin üzerindeki QR kodu tarattığında harf ekran üzerinde canlanarak o harfle başlayan nesneleri sesli ve 3B olarak sunmaktadır. Bu sayede öğrenci; harfe dokunarak (dokunsal), formunu görerek (görsel) ve nesneyi dinleyerek (işitsel) çok-duyulu bir öğrenme gerçekleştirmektedir.</p>
+    </section>
+
+    <!-- Yenilenen Arayüz ve Görsel Bölümü -->
+    <section id="arayuz" class="section">
+        <h2>Kullanıcı Deneyimi ve Arayüz Yapısı</h2>
+        <div class="interface-container">
+            <div class="interface-img-box" onclick="openModal(this)">
+                <!-- Belirttiğin gibi resmi resim/arayuz.png konumundan çekiyor -->
+                <img src="resim/arayuz.png" alt="DisAR Çok-Duyulu Harf Tanıma ve Rehabilitasyon Arayüz Tasarımı">
+            </div>
+            <div class="interface-desc">
+                <h3>Kullanıcı Dostu ve Sade Tasarım</h3>
+                <p>Uygulamamız, disleksi tanılı öğrencilerin mekansal algı süreçlerini yormayacak şekilde net, yüksek kontrastlı ve sade bir yeşil ton arayüzüyle geliştirilmiştir. Ekranda karıştırılmaya en müsait temel harf çiftleri yer almaktadır.</p>
+                <p>Sağ alt panelde entegre edilen yapay zeka ve dokümantasyon düğmeleri sayesinde öğrenciler sesli asistan rehberliğine, öğretmenler ise harflerin 3D baskı şablonlarına (STL dosyalarına) tek bir panel üzerinden kolayca erişebilmektedir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problemin Tanımı -->
+    <section id="problem" class="section">
+        <h2>Problemin Tanımı ve Çözüm Önerisi</h2>
+        <h3>Problemin Tanımı ve Önemi</h3>
+        <p>Özel Öğrenme Güçlüğü (Disleksi), normal veya normal üstü zeka seviyesine sahip bireylerin okuma, yazma ve dil becerilerinde yaşadıkları nörobiyolojik temelli bir güçlüktür. Disleksili öğrencilerin yaşadığı en belirgin zorluklardan biri, harf anatomisindeki benzerlikler nedeniyle “b-d”, “B-D” gibi harfleri karıştırmaları, ters yazmaları veya okurken ayırt edememeleridir. Geleneksel eğitim yöntemlerinde kullanılan 2B kitaplar, bu öğrencilerin çok-duyulu öğrenme ihtiyaçlarını karşılamakta yetersiz kalmaktadır.</p>
+        
+        <h3>Özgün Çözümümüz</h3>
+        <p>DisAR, 3D baskı teknolojisiyle üretilen harfleri AR ve QR kod desteğiyle birleştirerek yaparak-yaşayarak öğrenme sağlamaktadır. b-d ve B-D gibi birbirine karışan harflerin 3B baskı anatomisinde, alt kısımlarının daha dolgun veya yön belirten dokunsal işaretlerle tasarlanması, projenin kullanıcı deneyimi odaklı yapısını kanıtlamaktadır.</p>
+    </section>
+
+    <!-- İndirme Alanı -->
+    <section id="indir" class="section">
+        <h2>Eğitimde Engelleri Kaldırın</h2>
+        <div class="download-container">
+            <div class="qr-box">
+                <p><strong>Uygulama APK İndir</strong></p>
+                <img src="resim/indir-qr.png" alt="DisAR APK ve STL Tasarım Dosyaları İndirme QR Kodu">
+                <br>
+                <a href="https://drive.google.com/drive/folders/1L7XcLpB20ueL8T0oTHzDtUoU7XW2Uv_l?usp=sharing" target="_blank" class="btn-link">🔗 Klasöre Git ve İndir</a>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: #64748b;">Kameranızla barkodu taratarak veya indirme butonuna tıklayarak 3B baskı (STL) şablonlarına ve APK'ya erişebilirsiniz.</p>
+            </div>
+            <div class="store-box" style="text-align: center;">
+                <p><strong>Google Play Store</strong></p>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store" style="width: 220px; opacity: 0.5;">
+                <br>
+                <div class="coming-soon">Çok Yakında Google Play'de</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proje Takımı (Mobil Uyumlu Grid/Kart Sistemi) -->
+    <section id="takim" class="section">
+        <h2>Proje Takımı ve Görev Dağılımı</h2>
+        <div class="team-grid">
+            <!-- Danışman Kartı -->
+            <div class="team-card advisor">
+                <div class="team-role">Danışman / Rehber</div>
+                <div class="team-detail"><strong>Görev:</strong> Projenin takvime uygun ilerlemesini sağlamak, bilimsel yöntem ve teknik rehberlik.</div>
+                <div class="team-detail"><strong>Eğitim:</strong> Yüksek Lisans (Öğretmen)</div>
+                <div class="team-badge">Yönetim & Danışmanlık</div>
+            </div>
+            <!-- Üye 1 (7. Sınıf) -->
+            <div class="team-card">
+                <div class="team-role">Takım Lideri</div>
+                <div class="team-detail"><strong>Görev:</strong> Proje fikrinin geliştirilmesi, Unity ve AR yazılım süreçlerinin yönetilmesi.</div>
+                <div class="team-detail"><strong>Sınıf:</strong> 7. Sınıf (Ortaokul)</div>
+                <div class="team-badge">Yazılım & Uygulama Kurgusu</div>
+            </div>
+            <!-- Üye 2 (6. Sınıf) -->
+            <div class="team-card">
+                <div class="team-role">Takım Üyesi</div>
+                <div class="team-detail"><strong>Görev:</strong> Proje fikrinin geliştirilmesi, Tinkercad ile 3D harf anatomilerinin tasarlanması.</div>
+                <div class="team-detail"><strong>Sınıf:</strong> 6. Sınıf (Ortaokul)</div>
+                <div class="team-badge">3B Modelleme & Donanım</div>
+            </div>
+            <!-- Üye 3 (5. Sınıf) -->
+            <div class="team-card">
+                <div class="team-role">Takım Üyesi</div>
+                <div class="team-detail"><strong>Görev:</strong> AR tetikleyici karekod entegrasyon testleri ve kullanıcı deneyimi veri kayıt süreçleri.</div>
+                <div class="team-detail"><strong>Sınıf:</strong> 5. Sınıf (Ortaokul)</div>
+                <div class="team-badge">Uygulama Test & Analiz</div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Resim Büyütme Modalı -->
+<div id="imageModal" class="modal" onclick="closeModal()">
+    <img class="modal-content" id="expandedImg">
+    <div id="modal-caption"></div>
+</div>
+
+<!-- Yapay Zeka Destekli Akıllı Proje Asistanı -->
+<div id="chat-widget">
+    <div id="chat-window">
+        <div id="chat-header">
+            <span>✨ DisAR Proje Asistanı</span>
+            <span style="cursor:pointer; font-size: 20px;" onclick="toggleChat()">&times;</span>
+        </div>
+        <div id="chat-messages">
+            <div class="message bot-msg">Merhaba! "Dijital Zeka" takımı tarafından geliştirilen DisAR rehberi; 3B harf modelleri, AR altyapısı ve disleksi pedagojisi hakkında merak ettiğiniz her şeyi sorabilirsiniz.</div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="DisAR hakkında bir şey sorun...">
+            <button id="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+    <div id="chat-button" onclick="toggleChat()">💬</div>
+</div>
+
+<div class="footer">
+    <p>© 2026 DisAR: Disleksi Tanılı Öğrenciler İçin Dokunsal ve Dijital Harf Rehberi Projesi</p>
+    <p>Unity | Vuforia | C# | Tinkercad | TTS Maker</p>
+</div>
+
+<script>
+    // --- LIGHTBOX GÖRSEL BÜYÜTME FONKSİYONLARI ---
+    function openModal(imgElement) {
+        const modal = document.getElementById("imageModal");
+        const expandedImg = document.getElementById("expandedImg");
+        const captionText = document.getElementById("modal-caption");
+        
+        modal.style.display = "block";
+        expandedImg.src = imgElement.src;
+        captionText.innerHTML = imgElement.alt;
+    }
+
+    function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+    }
+
+    // --- DEEPSEEK AI ASİSTAN ENTEGRASYONU ---
+    const DEEPSEEK_API_KEY = "sk-7ac4dd1326fa489096076a37e3979835"; 
+
+    const PROJE_RAPOR_VERILERI = `
+        Proje Adı: DisAR: Disleksi Tanılı Öğrenciler İçin Dokunsal ve Dijital Harf Rehberi.
+        Kategori: Eğitim Teknolojileri (Ortaokul Seviyesi). Takım: Dijital Zeka. Başvuru ID: 5197582. Takım ID: 988345.
+        Problem: Disleksili öğrencilerin b-d, B-D, m-n gibi harfleri karıştırması ve ters algılaması (ayna yansıması).
+        Çözüm: Tinkercad ile tasarlanıp 3D yazıcıdan basılan dokunsal harf modelleri ile Unity-Vuforia tabanlı AR kurgusunu birleştirmek. Harfe dokunulur, QR kod taratılır ve ekranda nesneler (b-balon, d-davul) sesli canlanır.
+        Yazılım: Unity, Vuforia, C#, Tinkercad, TTS Maker seslendirme araçları.
+        Sürdürülebilirlik: %98 QR algılama hızı, akıcı performans, esnek yazılım mimarisi, gelecekte 6-9 gibi karıştırılan sayıların eklenmesi planı.
+    `;
+
+    async function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const container = document.getElementById('chat-messages');
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        container.innerHTML += `<div class="message user-msg">${text}</div>`;
+        input.value = '';
+        container.scrollTop = container.scrollHeight;
+
+        const loadingId = "loading-" + Date.now();
+        container.innerHTML += `<div class="message bot-msg" id="${loadingId}">...</div>`;
+        container.scrollTop = container.scrollHeight;
+
+        try {
+            const response = await fetch("https://api.deepseek.com/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${DEEPSEEK_API_KEY}`
+                },
+                body: JSON.stringify({
+                    model: "deepseek-chat",
+                    messages: [
+                        {
+                            role: "system",
+                            content: `Sen 'DisAR' projesinin resmi akıllı asistanısın. Görevin, kullanıcının sorularına sağlanan verilere bağlı kalarak en fazla 3 cümle uzunluğunda, çok kısa ve öz yanıtlar vermektir. PROJE VERİLERİ: ${PROJE_RAPOR_VERILERI}`
+                        },
+                        { role: "user", content: text }
+                    ],
+                    stream: false
+                })
+            });
+
+            const data = await response.json();
+            document.getElementById(loadingId).innerText = data.choices[0].message.content;
+
+        } catch (e) {
+            document.getElementById(loadingId).innerText = "Şu anda yanıt verilemiyor, bağlantınızı kontrol edip tekrar deneyin.";
+        }
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function toggleChat() {
+        const win = document.getElementById('chat-window');
+        win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    document.getElementById('chat-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>
+
+</body>
+</html>
